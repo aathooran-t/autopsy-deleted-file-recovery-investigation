@@ -1,0 +1,173 @@
+Deleted File Recovery Investigation using Autopsy
+
+1. Case Summary
+
+Case Number: DF-001
+Case Name: Deleted File Recovery Investigation
+Host Name: Suspect-USB
+Examiner: Aathooran
+Tool Used: Autopsy
+Evidence Image: evidence.img
+File System: FAT16
+
+This investigation was conducted to determine whether deleted files existed in the provided forensic image and whether they could be recovered using Autopsy.
+
+2. Objective
+
+The objective of this project was to:
+- Create a forensic image for investigation.
+- Add the image into Autopsy.
+- Verify evidence integrity using an MD5 hash.
+- Identify normal and deleted files.
+- Recover deleted file content.
+- Document findings in a forensic report.
+
+3. Evidence Source
+
+Evidence File: evidence.img
+Image Type: Volume Image
+File System Type: FAT16
+Mount Point in Autopsy: C:
+MD5 Hash: 0B6824A76B5F5528B887A59B9132AE5A
+
+The evidence image was created as a test forensic image and analyzed without modifying the original image.
+
+4. Tools Used
+
+Autopsy:
+Used for disk image analysis, file viewing, deleted file recovery, metadata viewing, and content export.
+
+Linux Terminal:
+Used to create the test evidence image, format it, mount it, create test files, delete a file, and verify recovered content.
+
+Commands used included:
+dd
+mkfs.vfat
+mount
+umount
+echo
+tee
+cat
+
+5. Methodology
+
+Step 1:
+A 100 MB forensic image named evidence.img was created.
+
+Step 2:
+The image was formatted using the FAT file system.
+
+Step 3:
+Several test files were added into the image:
+- class_note.txt
+- project_document.txt
+- confidential_note.txt
+- deleted_evidence.txt
+
+Step 4:
+The file deleted_evidence.txt was deleted from the mounted image.
+
+Step 5:
+The image was unmounted to preserve the final evidence state.
+
+Step 6:
+The image was added to Autopsy as a volume image.
+
+Step 7:
+Autopsy calculated the MD5 hash of the image.
+
+Step 8:
+File analysis was performed to inspect normal files and recovered/deleted files.
+
+Step 9:
+The deleted file was identified as a recovered ASCII text file.
+
+Step 10:
+The recovered file content was exported and verified.
+
+6. Findings
+
+Finding 1: Evidence image successfully added
+
+Autopsy successfully added the image evidence.img under host Suspect-USB. The file system was detected as FAT16 and mounted as C:.
+
+Finding 2: Evidence integrity recorded
+
+Autopsy calculated the MD5 hash of the evidence image.
+
+MD5:
+0B6824A76B5F5528B887A59B9132AE5A
+
+This hash can be used to verify that the image remains unchanged.
+
+Finding 3: Sensitive file identified
+
+A file named confidential_note.txt was found in the image. The file contained sensitive information:
+
+Confidential project password is Project@123
+
+This shows how file content review can reveal sensitive information during forensic analysis.
+
+Finding 4: Deleted file recovered
+
+Autopsy identified a recovered deleted file with the name:
+
+_ELETE~1.TXT
+
+The file was marked as:
+
+Not Allocated
+
+This means the file was deleted from the active file system but its content still existed in the disk image.
+
+Recovered file details:
+File Type: ASCII text
+Size: 68 bytes
+MD5 of recovered content: 65c82347548f091fb49c4ca2474d0820
+SHA-1 of recovered content: 974cdecdb1725c9a1638342ffb1928f2b11af30
+
+Recovered content:
+This file was deleted by the suspect. It contains important evidence.
+
+7. Explanation of Important Concepts
+
+Forensic Image:
+A forensic image is a copy of a storage device used for investigation. Analysts examine the image instead of the original evidence to avoid accidental modification.
+
+MD5 Hash:
+An MD5 hash is a digital fingerprint of a file or image. If the evidence changes, the hash value also changes.
+
+Not Allocated:
+Not allocated means the file system no longer treats that space as active. Deleted files often appear in unallocated space until overwritten.
+
+Deleted File Recovery:
+Deleting a file usually removes its reference from the file system, but the actual content may remain on disk. Autopsy can sometimes recover this content.
+
+8. Screenshots Included
+
+The following screenshots were collected:
+
+01_case_host.png
+02_image_volume_added.png
+03_image_integrity_md5.png
+04_file_list.png
+05_confidential_note_content.png
+06_deleted_file_metadata.png
+07_deleted_file_content.png
+11_recovered_file_verified.png
+
+9. Conclusion
+
+The investigation confirmed that deleted files can remain recoverable from a forensic image. Autopsy successfully identified a recovered deleted text file named _ELETE~1.TXT. The recovered content matched the expected deleted evidence file. The investigation also identified a sensitive file containing the keyword password.
+
+This project demonstrated basic disk forensic skills including forensic image handling, evidence integrity verification, file system analysis, deleted file recovery, metadata review, and forensic reporting.
+
+10. What I Learned
+
+Through this project, I learned:
+- How to create and prepare a forensic image.
+- How to add a volume image into Autopsy.
+- How to record an MD5 hash for evidence integrity.
+- How deleted files can appear as not allocated.
+- How to recover deleted file content.
+- How to document findings in a forensic report.

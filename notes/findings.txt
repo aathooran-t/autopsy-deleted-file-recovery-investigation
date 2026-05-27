@@ -1,0 +1,46 @@
+Finding 1: Evidence Image Added Successfully
+
+Autopsy successfully added the forensic image evidence.img under the host Suspect-USB. The image was detected as a FAT16 volume and mounted as C:.
+
+MD5 Hash:
+0B6824A76B5F5528B887A59B9132AE5A
+
+Interpretation:
+The evidence image was successfully imported and its integrity hash was recorded.
+
+
+Finding 2: Sensitive File Identified
+
+A file named confidential_note.txt was found in the evidence image.
+
+Content:
+Confidential project password is Project@123
+
+Interpretation:
+This file contained sensitive information. It demonstrates how file content review can reveal important evidence during forensic analysis.
+
+
+Finding 3: Deleted File Recovered
+
+Autopsy identified a recovered deleted file named _ELETE~1.TXT.
+
+File Type:
+ASCII text
+
+Status:
+Not Allocated
+
+Size:
+68 bytes
+
+MD5 of recovered content:
+65c82347548f091fb49c4ca2474d0820
+
+SHA-1 of recovered content:
+974cdecdb1725c9a1638342ffb1928f2b11af30
+
+Recovered Content:
+This file was deleted by the suspect. It contains important evidence.
+
+Interpretation:
+The file was deleted from the active file system, but its content was still recoverable from the forensic image.
